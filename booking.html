@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Book Trek</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <div class="max-w-3xl mx-auto my-10 bg-white shadow rounded-lg p-8">
+    <h1 class="text-3xl font-bold mb-6 text-orange-600">Book Your Trek</h1>
+
+    <form id="bookingForm" class="space-y-5">
+      <!-- trek name passed in query string -->
+      <input type="hidden" name="trek_name" id="trekName">
+      
+      <div>
+        <label class="block font-semibold mb-1">Your Name</label>
+        <input name="name" class="w-full border rounded p-2" required>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-semibold mb-1">Email</label>
+          <input name="email" type="email" class="w-full border rounded p-2" required>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Phone</label>
+          <input name="phone" type="tel" class="w-full border rounded p-2" required>
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Address</label>
+        <textarea name="address" rows="2" class="w-full border rounded p-2"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block font-semibold mb-1">Members</label>
+          <input name="members" type="number" min="1" max="10" class="w-full border rounded p-2" required>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Start City</label>
+          <select name="start_city" class="w-full border rounded p-2" required>
+            <option value="">Select</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Pune">Pune</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold mb-1">Trek Date</label>
+          <input name="trek_date" type="date" class="w-full border rounded p-2" required>
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-semibold mb-1">Pickup Location (auto)</label>
+        <input name="pickup_location" id="pickupLocation" class="w-full border rounded p-2" readonly>
+      </div>
+
+      <button type="submit" class="bg-orange-600 text-white px-6 py-2 rounded hover:bg-orange-500 transition">Submit Booking</button>
+    </form>
+
+    <div id="resultMsg" class="mt-6 text-lg font-semibold"></div>
+  </div>
+
+<script>
+// Fill trek name from URL
+const params=new URLSearchParams(window.location.search);
+document.getElementById('trekName').value=params.get('trek')||'';
+
+// Auto pickup location based on address
+const addressField=document.querySelector('textarea[name="address"]');
+addressField.addEventListener('blur',()=>{
+  // simple rule: if address contains "pune" pick Pune Base; else Mumbai Base
+  const val=addressField.value.toLowerCase();
+  document.getElementById('pickupLocation').value=
+    val.includes('pune')?'Pune Base Pickup':'Mumbai Base Pickup';
+});
+
+document.getElementById('bookingForm').addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target));
+  const res=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const msg=await res.text();
+  document.getElementById('resultMsg').textContent=msg;
+});
+</script>
+</body>
+</html>

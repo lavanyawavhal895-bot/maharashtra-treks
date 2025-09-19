@@ -1,0 +1,351 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>View All Adventures — Maharashtra Treks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>body{font-family:'Poppins',sans-serif}.card:hover{transform:translateY(-6px)}.card{transition:all .25s ease}</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Header -->
+   <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-500">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="logo.png"
+                         class="h-12">
+                      <a href="home.html"><h1 class="text-xl font-bold"> Maharashtra Treks</h1></a>
+                </div>
+                
+               <nav class="hidden md:flex gap-6 items-center text-sm">
+        <a href="home.html" class="text-orange-600 font-semibold">Home</a>
+        <a href="explore.html" class="hover:text-orange-600">Explore Treks</a>
+        <a href="contact.html" class="hover:text-orange-600">Contact</a>
+        <a href="about.html" class="hover:text-orange-600">About</a>
+            
+   
+</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-gray-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+  <!-- Hero -->
+ <section class="py-14 bg-[url('rajgad.jpg')] bg-cover bg-center relative">
+  <div class="absolute inset-0 bg-black/40"></div>
+  <div class="container mx-auto px-6 relative z-10 text-center text-white">
+    <h2 class="text-3xl md:text-4xl font-bold">Maharashtra Treks — Explore Our Handpicked Routes</h2>
+    <p class="mt-3 max-w-2xl mx-auto">12 curated treks across Maharashtra — from easy day-hikes to classic overnight fort treks. Click any card for full details, start/end points, price, and trip dates.</p>
+  </div>
+</section>
+  <!-- Treks Grid -->
+  <main class="container mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Card template for each trek: change href to the trek detail page -->
+      <a href="rajgad.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="viewall1.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>
+        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Rajgad Fort Trek</h3>
+              <p class="text-sm text-gray-500">Rajgad, Pune</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹1,499</div>
+              <div class="text-xs text-gray-500">2 Days</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Classic fort trek with panoramic views, ideal for sunrise camps.</p>
+        </div>
+      </a>
+
+      <a href="torna.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="torna (1).jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Torna Fort Trek</h3>
+              <p class="text-sm text-gray-500">Torna, Pune</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹1,499</div>
+              <div class="text-xs text-gray-500">1 Night</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Steep climb, rewarding views and historical ruins.</p>
+        </div>
+      </a>
+
+      <a href="sinhagad.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="sinhgad 5.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Sinhagad Trek</h3>
+              <p class="text-sm text-gray-500">Sinhagad, Pune</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹999</div>
+              <div class="text-xs text-gray-500">Day</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Perfect quick escape from the city — easy to moderate hike.</p>
+        </div>
+      </a>
+
+      <a href="lohagad.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="LOHGAD.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Lohagad Fort Trek</h3>
+              <p class="text-sm text-gray-500">Lonavala</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹1,199</div>
+              <div class="text-xs text-gray-500">Day</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">A lush, photogenic trek — great during monsoon season.</p>
+        </div>
+      </a>
+
+      <a href="visapur.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="VISAPUR.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Visapur Fort Trek</h3>
+              <p class="text-sm text-gray-500">Lonavala</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹1,299</div>
+              <div class="text-xs text-gray-500">Day</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Twin to Lohagad with slightly steeper trails and sweeping views.</p>
+        </div>
+      </a>
+
+      <a href="korigad.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="KORIGAD.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Korigad Trek</h3>
+              <p class="text-sm text-gray-500">Lonavala</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹1,099</div>
+              <div class="text-xs text-gray-500">Day</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Short, family-friendly fort trek with a historic summit plateau.</p>
+        </div>
+      </a>
+
+      <a href="raigad.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="raigad 4.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Raigad Fort Trek</h3>
+              <p class="text-sm text-gray-500">Raigad</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹2,499</div>
+              <div class="text-xs text-gray-500">2 Days</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Historic capital of Chhatrapati Shivaji Maharaj — moderate to hard.</p>
+        </div>
+      </a>
+
+      <a href="panhala.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="PANHALA.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Panhala Fort Trek</h3>
+              <p class="text-sm text-gray-500">Sahara region</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹1,799</div>
+              <div class="text-xs text-gray-500">1 Night</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Large fort complex with steep steps and rich history.</p>
+        </div>
+      </a>
+
+      <a href="harishchandragad.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="harishchandragad.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Harishchandragad Trek</h3>
+              <p class="text-sm text-gray-500">Ahmednagar/Thane</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹2,199</div>
+              <div class="text-xs text-gray-500">2 Days</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Iconic for Konkan Kada — a must for experienced trekkers.</p>
+        </div>
+      </a>
+
+      <a href="kalsubai.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="kalsubai 4.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Kalsubai Peak Trek</h3>
+              <p class="text-sm text-gray-500">Kalsubai range</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹2,299</div>
+              <div class="text-xs text-gray-500">2 Days</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Highest point in Maharashtra — challenging but rewarding sunrise views.</p>
+        </div>
+      </a>
+
+      <a href="kalavantin.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="KALAVANTIN.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Kalavantin Durg Trek</h3>
+              <p class="text-sm text-gray-500">Panvel</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹1,899</div>
+              <div class="text-xs text-gray-500">Day</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Famous steep steps and vertigo-inducing ascent — for thrill-seekers.</p>
+        </div>
+      </a>
+
+      <a href="harihar.html" class="block bg-white rounded-xl shadow-md overflow-hidden card">
+<div class="h-48 overflow-hidden">
+  <img src="harihar.jpg" alt="Rajgad Fort" class="w-full h-full object-cover" />
+</div>        <div class="p-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-semibold text-lg">Harihar Fort Trek</h3>
+              <p class="text-sm text-gray-500">Nashik/Aurangabad</p>
+            </div>
+            <div class="text-right">
+              <div class="text-black-600 font-bold">₹1,699</div>
+              <div class="text-xs text-gray-500">Day</div>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-gray-600">Rugged climb with ladder sections — great for experienced hikers.</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="text-center mt-12">
+      <button class="bg-white border-2 border-black-600 text-black-600 hover:bg-orange-400 hover:text-white
+                            px-8 py-3 rounded-full font-semibold transition-all duration-300">
+                   <a href="home.html">Back To Home <i class="fas fa-arrow-right ml-2"></i></a>
+                </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-12 mt-16">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div>
+        <img src="logo.png" alt="Maharashtra treks" class="h-12 mb-6" ><h2 class="text-white text-xl font-bold mb-4">Maharashtra Treks</h2>
+        <p class="mb-6">Making adventure travel accessible, safe, and unforgettable since 2008. Join us in exploring the world's most beautiful places.</p>
+       <div>
+  <span class="inline-block mr-4">
+    <a href="tel:+919130325693" class="hover:text-white transition">
+      <i class="fas fa-phone-alt"></i> +91 9130325693
+    </a>
+  </span>
+  <span class="inline-block">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=5409phoenix@gmail.com" target="_blank" class="hover:text-white transition">
+      <i class="fas fa-envelope"></i> 5409phoenix@gmail.com
+    </a>
+  </span>
+</div>
+
+      </div>
+      <div>
+        <h3 class="text-white text-lg font-bold mb-6">Quick Links</h3>
+        <ul class="space-y-3">
+          <li><a href="home.html" class="hover:text-white transition">Home</a></li>
+          <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+          <li><a href="explore.html" class="hover:text-white transition">Tours</a></li>
+          <li><a href="#" class="hover:text-white transition">Gallery</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white text-lg font-bold mb-6">Popular Treks in Maharashtra</h3>
+        <ul class="space-y-3">
+          <li><a href="rajgad.html" class="hover:text-white transition">Rajgad Fort Trek</a></li>
+          <li><a href="torna.html" class="hover:text-white transition">Torna Fort Trek</a></li>
+          <li><a href="sinhagad.html" class="hover:text-white transition">Sinhagad Fort Trek</a></li>
+          <li><a href="lohagad.html" class="hover:text-white transition">Lohagad Fort Trek</a></li>
+          <li><a href="visapur.html" class="hover:text-white transition">Visapur Fort Trek</a></li>
+          <li><a href="ratangad.html" class="hover:text-white transition">Ratangad Fort Trek</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white text-lg font-bold mb-6">Recent Posts</h3>
+        <div class="space-y-4">
+          <div>
+            <a href="#" class="font-semibold hover:text-white transition">Packing List for High Altitude Treks</a>
+            <p class="text-sm text-gray-500 mt-1">June 12, 2023</p>
+          </div>
+          <div>
+            <a href="#" class="font-semibold hover:text-white transition">Sustainable Travel: Our Commitment</a>
+            <p class="text-sm text-gray-500 mt-1">May 28, 2023</p>
+          </div>
+          <div>
+            <a href="#" class="font-semibold hover:text-white transition">Best Wildlife Viewing Spots in 2023</a>
+            <p class="text-sm text-gray-500 mt-1">April 15, 2023</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 mt-12 pt-8 text-sm text-center">
+      <p>&copy; 2025 Maharashtra Treks. All rights reserved. | 
+        <a href="#" class="hover:text-white transition">Privacy Policy</a> | 
+        <a href="#" class="hover:text-white transition">Terms of Service</a>
+      </p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

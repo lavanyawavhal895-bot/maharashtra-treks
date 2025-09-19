@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kalsubai Peak Trek — Maharashtra Treks</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Poppins", sans-serif; transition: background-color 0.3s, color 0.3s; }
+    .hero { height: 420px; background-position: center; background-size: cover; }
+    .badge { background:#ffedd5;color:#7c2d12;padding:0.25rem 0.5rem;border-radius:0.375rem;font-weight:600;}
+    .dark .badge { background:#7c2d12;color:#ffedd5;}
+    #galleryOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:50;align-items:center;justify-content:center;}
+    #galleryOverlay.active{display:flex;}
+    #galleryOverlay img{max-width:90vw;max-height:80vh;border-radius:0.5rem;box-shadow:0 0 20px #000;}
+    #galleryOverlay .closeBtn,
+    #galleryOverlay .navBtn{position:absolute;background:rgba(255,255,255,0.8);border-radius:9999px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color 0.2s;user-select:none;}
+    #galleryOverlay .closeBtn:hover,
+    #galleryOverlay .navBtn:hover{background:white;}
+    #galleryOverlay .closeBtn{top:20px;right:20px;font-weight:700;font-size:24px;line-height:1;color:#333;}
+    #galleryOverlay .navBtn.prev{left:20px;top:50%;transform:translateY(-50%);}
+    #galleryOverlay .navBtn.next{right:20px;top:50%;transform:translateY(-50%);}
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-200">
+
+<!-- Header -->
+ <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-500">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="logo.png"
+                         class="h-12">
+                      <a href="home.html"><h1 class="text-xl font-bold"> Maharashtra Treks</h1></a>
+                </div>
+                
+               <nav class="hidden md:flex gap-6 items-center text-sm">
+        <a href="home.html" class="text-orange-600 font-semibold">Home</a>
+        <a href="explore.html" class="hover:text-orange-600">Explore Treks</a>
+        <a href="contact.html" class="hover:text-orange-600">Contact</a>
+        <a href="about.html" class="hover:text-orange-600">About</a>
+            
+   
+</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-gray-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+<!-- Hero Section -->
+<section class="hero relative" style="background-image:url('kalsubai.jpg')">
+  <div class="absolute inset-0 bg-black/40 dark:bg-black/70"></div>
+  <div class="container mx-auto px-6 relative z-10 py-24">
+    <div class="max-w-3xl select-none">
+      <h2 class="text-4xl md:text-5xl font-extrabold drop-shadow-lg text-orange-500">Kalsubai Peak Trek</h2>
+      <p class="mt-3 text-lg drop-shadow-md text-white">
+        The highest peak in Maharashtra at 1,646 m, offering stunning sunrise views over the Sahyadris.
+      </p>
+      <div class="mt-5 flex gap-4 items-center flex-wrap">
+        <span class="badge bg-orange-300 text-black">Ahmadnagar, Maharashtra</span>
+        <span class="badge bg-white text-black">Duration: 1 Day</span>
+        <span class="badge bg-green-300 text-black">Price: ₹1,299</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<main class="container mx-auto px-6 py-10">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+    <div class="lg:col-span-2 space-y-10">
+
+      <!-- Overview -->
+      <section>
+        <h3 class="text-2xl font-semibold mb-3">Overview</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          Kalsubai Peak, the highest point in Maharashtra, rises to 1,646 m in the Western Ghats. 
+          Famous for sunrise treks, the peak provides panoramic views of the Sahyadri ranges and surrounding villages. 
+          Ideal for beginners and seasoned trekkers alike.
+        </p>
+      </section>
+
+      <!-- Start & End Points -->
+      <section>
+        <h3 class="text-2xl font-semibold mb-3">Start & End Points</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <h4 class="font-semibold mb-2">Start Point</h4>
+            <p class="text-gray-600 dark:text-gray-300">Bhandardara Village Base</p>
+          </div>
+          <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow hover:shadow-lg transition-shadow">
+            <h4 class="font-semibold mb-2">End Point</h4>
+            <p class="text-gray-600 dark:text-gray-300">Same as start (return trek)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Points to Visit -->
+      <section>
+        <h3 class="text-2xl font-semibold mb-3">Points to Visit</h3>
+        <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 leading-relaxed">
+          <li>Kalsubai Peak Summit</li>
+          <li>Bhandardara Dam View</li>
+          <li>Amruteshwar Temple en route</li>
+          <li>Arthur Lake Views</li>
+        </ul>
+      </section>
+
+      <!-- Highlights -->
+      <section>
+        <h3 class="text-2xl font-semibold mb-3">Highlights</h3>
+        <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+          Highest peak in Maharashtra, spectacular sunrise views, moderate trek, scenic Sahyadri landscapes, ideal for photography.
+        </p>
+      </section>
+
+      <!-- Sample Dates -->
+      <section>
+        <h3 class="text-2xl font-semibold mb-3">Sample Dates</h3>
+        <ul class="list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1 leading-relaxed">
+          <li>Sep 20, 2025</li>
+          <li>Oct 10, 2025</li>
+        </ul>
+      </section>
+
+      <!-- Summary with Marathi toggle -->
+      <section>
+        <h3 class="text-2xl font-semibold mb-3 flex items-center justify-between">
+          Summary
+          <button id="toggleSummaryBtn" class="text-blue-600 dark:text-blue-400 underline text-base font-normal" aria-expanded="false" aria-controls="summaryText">
+            Show Marathi
+          </button>
+        </h3>
+        <article id="summaryText" class="text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-line max-h-96 overflow-auto border border-gray-300 dark:border-gray-600 p-4 rounded">
+Kalsubai Peak is the highest peak in Maharashtra at 1,646 m. Offers sunrise treks, panoramic Sahyadri views, and moderate trails suitable for all trekkers.
+        </article>
+      </section>
+
+      <!-- Location Map -->
+      <section class="mt-10 rounded overflow-hidden shadow-lg">
+        <h3 class="text-2xl font-semibold mb-3">Location Map</h3>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.123456789!2d73.600123!3d19.420123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2d9876543%3A0xabcdef123456!2sKalsubai!5e0!3m2!1sen!2sin!4v1693818300000!5m2!1sen!2sin" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Kalsubai Peak Map"></iframe>
+      </section>
+
+      <!-- Gallery -->
+      <section class="mt-10">
+        <h3 class="text-2xl font-semibold mb-3">Gallery</h3>
+        <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 cursor-pointer select-none">
+          <img src="kalsubai1.jpg" alt="Kalsubai 1" data-index="0" class="rounded-lg shadow-lg hover:scale-105 transition-transform" />
+          <img src="kalsubai2.jpg" alt="Kalsubai 2" data-index="1" class="rounded-lg shadow-lg hover:scale-105 transition-transform" />
+          <img src="kalsubai3.jpg" alt="Kalsubai 3" data-index="2" class="rounded-lg shadow-lg hover:scale-105 transition-transform" />
+          <img src="kalsubai4.jpg" alt="Kalsubai 4" data-index="3" class="rounded-lg shadow-lg hover:scale-105 transition-transform" />
+          <img src="kalsubai5.jpg" alt="Kalsubai 5" data-index="4" class="rounded-lg shadow-lg hover:scale-105 transition-transform hidden" />
+          <img src="kalsubai6.jpg" alt="Kalsubai 6" data-index="5" class="rounded-lg shadow-lg hover:scale-105 transition-transform hidden" />
+        </div>
+        <div class="text-center mt-4">
+          <button id="toggleBtn" class="px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-500 transition">View More</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Aside Sticky Info -->
+    <aside class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow flex flex-col gap-6 sticky top-24 max-h-[calc(100vh-6rem)] overflow-auto">
+      <div class="flex justify-between items-center">
+        <div>
+          <div class="text-sm text-gray-500 dark:text-gray-400">Price</div>
+          <div class="text-3xl font-bold text-orange-600 dark:text-orange-400">₹1,299</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400">Per person</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400">Tip:- Only 45% refund if cancelled</div>
+        </div>
+        <div>
+          <div class="text-sm text-gray-500 dark:text-gray-400">Duration</div>
+          <div class="text-lg font-semibold">1 Day</div>
+        </div>
+      </div>
+      <a href="#book" class="block text-center bg-orange-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-semibold transition">Book Now</a>
+      <div class="text-sm text-gray-600 dark:text-gray-400 space-y-2">
+        <div><strong>Group size:</strong> 6-18</div>
+        <div><strong>Difficulty:</strong> Moderate</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="mt-12 flex flex-wrap gap-4 justify-center md:justify-start pb-10">
+    <a href="home.html" class="inline-block bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Home Page</a>
+    <a href="explore.html" class="inline-block bg-gray-200 dark:bg-gray-700 dark:text-gray-300 text-gray-800 px-6 py-2 rounded hover:bg-gray-300 dark:hover:bg-gray-600 transition">View All Treks</a>
+  </div>
+</main>
+<!-- Footer (same as all pages) -->
+<footer class="bg-gray-900 text-gray-300 py-12 mt-16">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div>
+        <img src="logo.png" alt="Maharashtra treks" class="h-12 mb-6">
+        <h2 class="text-white text-xl font-bold mb-4">Maharashtra Treks</h2>
+        <p class="mb-6">Making adventure travel accessible, safe, and unforgettable since 2008.</p>
+        <div>
+          <span class="inline-block mr-4"><a href="tel:+919130325693" class="hover:text-white transition"><i class="fas fa-phone-alt"></i> +91 9130325693</a></span>
+          <span class="inline-block"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=5409phoenix@gmail.com" target="_blank" class="hover:text-white transition"><i class="fas fa-envelope"></i> 5409phoenix@gmail.com</a></span>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-white text-lg font-bold mb-6">Quick Links</h3>
+        <ul class="space-y-3">
+          <li><a href="home.html" class="hover:text-white transition">Home</a></li>
+          <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+          <li><a href="explore.html" class="hover:text-white transition">Tours</a></li>
+          <li><a href="#" class="hover:text-white transition">Gallery</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white text-lg font-bold mb-6">Popular Treks in Maharashtra</h3>
+        <ul class="space-y-3">
+          <li><a href="rajgad.html" class="hover:text-white transition">Rajgad Fort Trek</a></li>
+          <li><a href="torna.html" class="hover:text-white transition">Torna Fort Trek</a></li>
+          <li><a href="sinhagad.html" class="hover:text-white transition">Sinhagad Fort Trek</a></li>
+          <li><a href="lohagad.html" class="hover:text-white transition">Lohagad Fort Trek</a></li>
+          <li><a href="visapur.html" class="hover:text-white transition">Visapur Fort Trek</a></li>
+          <li><a href="ratangad.html" class="hover:text-white transition">Ratangad Fort Trek</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white text-lg font-bold mb-6">Recent Posts</h3>
+        <div class="space-y-4">
+          <div><a href="#" class="font-semibold hover:text-white transition">Packing List for High Altitude Treks</a><p class="text-sm text-gray-500 mt-1">June 12, 2023</p></div>
+          <div><a href="#" class="font-semibold hover:text-white transition">Sustainable Travel: Our Commitment</a><p class="text-sm text-gray-500 mt-1">May 28, 2023</p></div>
+          <div><a href="#" class="font-semibold hover:text-white transition">Best Wildlife Viewing Spots in 2023</a><p class="text-sm text-gray-500 mt-1">April 15, 2023</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 mt-12 pt-8 text-sm text-center">
+      <p>&copy; 2025 Maharashtra Treks. All rights reserved. |
+        <a href="#" class="hover:text-white transition">Privacy Policy</a> |
+        <a href="#" class="hover:text-white transition">Terms &amp; Conditions</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Gallery Overlay -->
+<div id="galleryOverlay">
+  <div class="closeBtn">&times;</div>
+  <div class="navBtn prev">&#10094;</div>
+  <img src="" alt="Gallery Image">
+  <div class="navBtn next">&#10095;</div>
+</div>
+
+<!-- Scripts -->
+<script>
+  const toggleBtn=document.getElementById('toggleBtn');
+  const hiddenImages=document.querySelectorAll('#galleryGrid img.hidden');
+  toggleBtn.addEventListener('click',()=>{hiddenImages.forEach(img=>img.classList.toggle('hidden'));toggleBtn.textContent=hiddenImages[0].classList.contains('hidden')?'View More':'View Less';});
+
+  const galleryOverlay=document.getElementById('galleryOverlay');
+  const galleryImage=galleryOverlay.querySelector('img');
+  const closeBtn=galleryOverlay.querySelector('.closeBtn');
+  const prevBtn=galleryOverlay.querySelector('.navBtn.prev');
+  const nextBtn=galleryOverlay.querySelector('.navBtn.next');
+  const galleryGrid=document.getElementById('galleryGrid');
+  const images=galleryGrid.querySelectorAll('img');
+  let currentIndex=0;
+  function showGalleryImage(idx){currentIndex=idx;galleryImage.src=images[idx].src;galleryOverlay.classList.add('active');}
+  galleryGrid.addEventListener('click',e=>{if(e.target.tagName==='IMG'){const idx=parseInt(e.target.getAttribute('data-index'));showGalleryImage(idx);}});
+  closeBtn.addEventListener('click',()=>galleryOverlay.classList.remove('active'));
+  function showNextImage(){currentIndex=(currentIndex+1)%images.length;galleryImage.src=images[currentIndex].src;}
+  function showPrevImage(){currentIndex=(currentIndex-1+images.length)%images.length;galleryImage.src=images[currentIndex].src;}
+  nextBtn.addEventListener('click',showNextImage);
+  prevBtn.addEventListener('click',showPrevImage);
+  document.addEventListener('keydown',e=>{if(!galleryOverlay.classList.contains('active'))return;if(e.key==='ArrowRight')showNextImage();if(e.key==='ArrowLeft')showPrevImage();if(e.key==='Escape')galleryOverlay.classList.remove('active');});
+
+  const toggleSummaryBtn=document.getElementById('toggleSummaryBtn');
+  const summaryText=document.getElementById('summaryText');
+  toggleSummaryBtn.addEventListener('click',()=>{
+    if(toggleSummaryBtn.textContent.includes('Show Marathi')){
+      summaryText.textContent=`काळसुबाई पीक, महाराष्ट्रातील सर्वात उंच शिखर (१६४६ मी) आहे. 
+सूर्योदयाच्या ट्रेकसाठी प्रसिद्ध, सह्याद्रीच्या पर्वतरांगा आणि परिसरातील गावांचे अप्रतिम दृश्य देतो. 
+मध्यम ट्रेक, साहस आणि निसर्ग प्रेमींसाठी उत्तम.`;
+      toggleSummaryBtn.textContent='Show English';
+    } else {
+      summaryText.textContent=`Kalsubai Peak is the highest peak in Maharashtra at 1,646 m. Offers sunrise treks, panoramic Sahyadri views, and moderate trails suitable for all trekkers.`;
+      toggleSummaryBtn.textContent='Show Marathi';
+    }
+  });
+</script>
+</body>
+</html>

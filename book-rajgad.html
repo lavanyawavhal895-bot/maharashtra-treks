@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Your Trek</title>
+<style>
+  body { font-family:'Segoe UI', sans-serif; background:linear-gradient(135deg,#ff7e5f,#feb47b); display:flex; justify-content:center; align-items:center; min-height:100vh; margin:0;}
+  .container { background:#fff; padding:2rem; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.15); max-width:500px; width:100%; }
+  h1 { text-align:center; color:#ff7e5f; margin-bottom:1.5rem; }
+  label { font-weight:600; color:#333; }
+  input, select, textarea { width:100%; padding:0.7rem; margin-top:0.4rem; margin-bottom:1rem; border:1px solid #ddd; border-radius:6px; font-size:1rem; transition:border-color 0.3s; }
+  input:focus, select:focus, textarea:focus { border-color:#ff7e5f; outline:none; }
+  button { width:100%; background:#ff7e5f; color:white; border:none; padding:0.9rem; font-size:1.1rem; border-radius:6px; cursor:pointer; transition: background 0.3s; }
+  button:hover { background:#e96b4e; }
+</style>
+</head>
+<body>
+     <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-500">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="logo.png"
+                         class="h-12">
+                      <a href="home.html"><h1 class="text-xl font-bold"> Maharashtra Treks</h1></a>
+                </div>
+                
+               <nav class="hidden md:flex gap-6 items-center text-sm">
+        <a href="home.html" class="text-orange-600 font-semibold">Home</a>
+        <a href="explore.html" class="hover:text-orange-600">Explore Treks</a>
+        <a href="contact.html" class="hover:text-orange-600">Contact</a>
+        <a href="about.html" class="hover:text-orange-600">About</a>
+            
+   
+</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-gray-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+<div class="container">
+  <h1>Book Your Trek</h1>
+  <form id="bookingForm">
+    <label for="trek">Select Trek:</label>
+    <select id="trek" required>
+      <option value="">-- Select Trek --</option>
+      <option value="Sinhgad">Sinhgad</option>
+      <option value="Torna">Torna</option>
+      <option value="Rajgad">Rajgad</option>
+      <option value="Raigad">Raigad</option>
+      <option value="Ratangad">Ratangad</option>
+      <option value="Kalavantin Durg">Kalavantin Durg</option>
+      <option value="Kalsubai">Kalsubai</option>
+      <option value="Korigad">Korigad</option>
+      <option value="Panhala">Panhala</option>
+      <option value="Visapur">Visapur</option>
+      <option value="Lohgad">Lohgad</option>
+      <option value="Harishchandragad">Harishchandragad</option>
+      <option value="Harihar">Harihar</option>
+    </select>
+
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" required>
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" required pattern="[0-9]{10}" placeholder="10 digit number">
+
+    <label for="email">Email Address:</label>
+    <input type="email" id="email" required>
+
+    <label for="date">Date of Trek:</label>
+    <input type="date" id="date" required>
+
+    <label for="persons">Number of Persons:</label>
+    <input type="number" id="persons" min="1" required>
+
+    <label for="experience">Experience Level:</label>
+    <select id="experience" required>
+      <option value="">Select</option>
+      <option value="Beginner">Beginner</option>
+      <option value="Intermediate">Intermediate</option>
+      <option value="Advanced">Advanced</option>
+    </select>
+
+    <label for="notes">Additional Notes:</label>
+    <textarea id="notes" rows="3" placeholder="Any special requirements?"></textarea>
+
+    <button type="button" onclick="payAndSend()">Pay & Book</button>
+  </form>
+</div>
+
+<script>
+  // Price for each trek (you can adjust prices)
+  const trekPrices = {
+    "Sinhgad": 400,
+    "Torna": 450,
+    "Rajgad": 500,
+    "Raigad": 600,
+    "Ratangad": 450,
+    "Kalavantin Durg": 600,
+    "Kalsubai": 550,
+    "Korigad": 350,
+    "Panhala": 400,
+    "Visapur": 500,
+    "Lohgad": 400,
+    "Harishchandragad": 550,
+    "Harihar": 450
+  };
+
+  function payAndSend() {
+    const trek = document.getElementById("trek").value;
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const date = document.getElementById("date").value;
+    const persons = parseInt(document.getElementById("persons").value);
+    const experience = document.getElementById("experience").value;
+    const notes = document.getElementById("notes").value.trim();
+
+    // Validations
+    if(!trek){ alert("❌ Please select a trek"); return; }
+    if(!name){ alert("❌ Please enter your name"); return; }
+    if(!/^\d{10}$/.test(phone)){ alert("❌ Enter valid 10 digit phone number"); return; }
+    if(!email){ alert("❌ Please enter your email"); return; }
+    if(!date){ alert("❌ Please select a trek date"); return; }
+    if(persons <= 0){ alert("❌ Number of persons must be at least 1"); return; }
+    if(!experience){ alert("❌ Please select experience level"); return; }
+
+    const price = trekPrices[trek];
+
+    // Open Google Pay
+    const upiLink = `upi://pay?pa=9130325693@upi&pn=${encodeURIComponent(trek+' Trek')}&am=${price}&cu=INR&tn=Payment for ${trek} Trek (50% refundable on cancellation)`;
+    const payWindow = window.open(upiLink, "_blank");
+    if(!payWindow) { alert("❌ Please allow popups for payment"); return; }
+
+    const paymentConfirmed = confirm(`💰 Complete your payment of Rs ${price} via Google Pay.\nClick OK only after payment is successful.`);
+    if(!paymentConfirmed) { alert("❌ Payment not confirmed. Booking cancelled."); return; }
+
+    // WhatsApp message
+    const message = `Hello, I have completed payment of Rs ${price} for ${trek} Trek.%0A
+Name: ${name}%0A
+Phone: ${phone}%0A
+Email: ${email}%0A
+Date: ${date}%0A
+Persons: ${persons}%0A
+Experience Level: ${experience}%0A
+Notes: ${notes}%0A
+*Note: 50% refund applicable if trek is cancelled*`;
+
+    const waWindow = window.open(`https://wa.me/919130325693?text=${message}`, "_blank");
+    if(!waWindow) { alert("❌ Please allow popups to send WhatsApp message."); return; }
+
+    alert("✅ Your trek booking request has been sent! Make sure to send the WhatsApp message to confirm. Enjoy your trek 🏞️🥾");
+  }
+</script>
+
+</body>
+</html>

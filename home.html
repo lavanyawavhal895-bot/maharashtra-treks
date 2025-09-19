@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trek&Tour | Explore the World</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+       
+        :root {
+            --primary: #080808;
+            --secondary:  #000000;
+            --acce:  #000000;
+            --dark:  #000000;
+            --light: #000000;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Scroll animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .slide-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Card hover animation */
+        .tour-card {
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .tour-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        /* Gradient animation */
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(-45deg, #3a86ff, #8338ec, #ff006e, #fb5607);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+        }
+
+        /* Pulse animation */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Parallax effect */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Underline animation */
+        .underline-animation {
+            position: relative;
+        }
+
+        .underline-animation::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .underline-animation:hover::after {
+            width: 100%;
+        }
+        h1{
+            padding-left: 1em;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-500">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="logo.png"
+                         class="h-12">
+                      <a href="home.html"><h1 class="text-xl font-bold"> Maharashtra Treks</h1></a>
+                </div>
+                
+               <nav class="hidden md:flex gap-6 items-center text-sm">
+        <a href="home.html" class="text-orange-600 font-semibold">Home</a>
+        <a href="explore.html" class="hover:text-orange-600">Explore Treks</a>
+        <a href="contact.html" class="hover:text-orange-600">Contact</a>
+        <a href="about.html" class="hover:text-orange-600">About</a>
+            
+   
+</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-gray-800">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+<!-- ...existing code... -->
+<div id="mobile-menu" class="md:hidden hidden bg-white shadow-2xl absolute top-20 right-0 mt-4 mr-4 w-72 max-w-xs z-50 rounded-xl transition-all duration-300">
+    <ul class="flex flex-col items-center space-y-4 py-6">
+        <li><a href="home.html" class="text-gray-800 font-medium">Home</a></li>
+        <li><a href="explore.html" class="text-gray-800 font-medium">Explore Tours</a></li>
+        <li><a href="#" class="text-gray-800 font-medium">Destinations</a></li>
+        <li><a href="about.html" class="text-gray-800 font-medium">About</a></li>
+        <li><a href="contact.html" class="text-gray-800 font-medium">Contact</a></li>
+    </ul>
+</div>
+<!-- ...existing code... -->
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="torna.jpg" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 z-10">
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <h1 class="text+5xl md:text-6xl lg:text-7xl font-bold text-white mb-6">
+                    Discover <span class="text-blue-300">Maharashtra's</span> Hidden <span class="text-orange-300">Treasures</span>
+                </h1>
+                <p class="text-xl text-white/90 mb-10 leading-relaxed">
+                    from majestic forts to lush Western Ghats trails, 
+                                embark on journeys filled with history,nature, and breathtaking views
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-5">
+                    <a href="explore.html">
+  <button class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-8 py-4 rounded-full font-medium 
+                 transition-all hover:shadow-lg hover:from-blue-500 hover:to-blue-400 animate__animated animate__pulse animate__infinite">
+    Explore Tours
+  </button>
+</a>
+                    <button class="bg-white/20 backdrop-blur-md border-2 border-white text-white px-8 py-4 rounded-full font-medium 
+                                transition-all hover:bg-white hover:text-gray-900">
+                        Watch Story <i class="fas fa-play ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-0 right-0 text-center animate__animated animate__bounce animate__infinite">
+            <a href="#featured" class="inline-block">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+   <!-- Featured Tours -->
+<section id="featured" class="py-20 bg-white">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16 fade-in">
+      <span class="text-orange-600 font-semibold">ADVENTURE AWAITS</span>
+      <!-- ✅ fixed nested h2 -->
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-3">Featured Expeditions</h2>
+      <div class="w-20 h-1 bg-blue-600 mx-auto mt-6"></div>
+    </div>
+
+    <!-- ✅ use grid so cards stack on mobile -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      
+      <!-- Tour Card 1 -->
+      <div class="tour-card bg-white rounded-xl overflow-hidden shadow-lg slide-left">
+        <a href="rajgad.html" class="block hover:no-underline">
+          <div class="relative overflow-hidden h-64">
+            <img src="rajgad1 (4).jpg" 
+                 class="w-full h-full object-cover transition duration-700 hover:scale-110">
+            <span class="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+              Popular
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-sm text-gray-600">Pune • 2 Day's</span>
+              <span class="text-lg font-bold text-black-600">₹1,499</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Rajgad Fort Trek</h3>
+            <p class="text-gray-600 mb-5">"राजगडावर आलेला प्रत्येकजण हसतच परततो — कारण राजगड कधीच कोणाला नाराज करत नाही."</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center">
+                <div class="flex -space-x-2">
+                  <img class="w-8 h-8 rounded-full border-2 border-white" 
+                       src="rajgad1 (2).jpg" 
+                       alt="User profile picture">
+                  <img class="w-8 h-8 rounded-full border-2 border-white" 
+                       src="rajgad1 (3).jpg" 
+                       alt="User profile picture">
+                  <img class="w-8 h-8 rounded-full border-2 border-white" 
+                       src="rajgad1 (4).jpg" 
+                       alt="User profile picture">
+                </div>
+                <span class="ml-3 text-sm text-gray-600">18+ Joined</span>
+              </div>
+              <button class="text-blue-600 hover:text-blue-800 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Tour Card 2 -->
+      <div class="tour-card bg-white rounded-xl overflow-hidden shadow-lg slide-right">
+        <a href="rantangad.html" class="block hover:no-underline">
+          <div class="relative overflow-hidden h-64">
+            <img src="ratangad (1).jpg" 
+                 class="w-full h-full object-cover transition duration-700 hover:scale-110">
+            <span class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+              Adventurous
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-sm text-gray-600">Ahmadnagar • 3 Days</span>
+              <span class="text-lg font-bold text-black-600">₹1,299</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Rantangad fort trek</h3>
+            <p class="text-gray-600 mb-5">"सह्याद्रीच्या कुशीत विसावलेलं रत्न — रतनगड, जेथे साहस आणि सौंदर्य हातात हात घालून उभं असतं."</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center">
+                <div class="flex -space-x-2">
+                  <img class="w-8 h-8 rounded-full border-2 border-white" src="https://placehold.co/80" alt="User profile picture">
+                  <img class="w-8 h-8 rounded-full border-2 border-white" src="https://placehold.co/80" alt="User profile picture">
+                  <img class="w-8 h-8 rounded-full border-2 border-white" src="https://placehold.co/80" alt="User profile picture">
+                </div>
+                <span class="ml-3 text-sm text-gray-600">15+ Joined</span>
+              </div>
+              <button class="text-blue-600 hover:text-blue-800 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Tour Card 3 -->
+      <div class="tour-card bg-white rounded-xl overflow-hidden shadow-lg fade-in">
+        <a href="torna.html" class="block hover:no-underline">
+          <div class="relative overflow-hidden h-64">
+            <img src="torna.jpg" 
+                 class="w-full h-full object-cover transition duration-700 hover:scale-110">
+            <span class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+              Eco Tour
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-sm text-gray-600">Velha • 1 Night 1 Day</span>
+              <span class="text-lg font-bold text-black-600">₹999</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Torna Fort Trek</h3>
+            <p class="text-gray-600 mb-5">तोरणा किल्ला — महाराष्ट्राचं 'गरुडाचं घरटं', जिथून क्षितिज आणि इतिहास दोन्ही उंचीवर दिसतात.</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center">
+                <div class="flex -space-x-2">
+                  <img class="w-8 h-8 rounded-full border-2 border-white" src="torna (1).jpg" alt="User profile picture">
+                  <img class="w-8 h-8 rounded-full border-2 border-white" src="torna (2).jpg" alt="User profile picture">
+                </div>
+                <span class="ml-3 text-sm text-gray-600">12+ Joined</span>
+              </div>
+              <button class="text-blue-600 hover:text-blue-800 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-16 fade-in">
+      <button class="bg-white border-2 border-black-600 text-black-600 hover:bg-orange-400 hover:text-white
+                     px-8 py-3 rounded-full font-semibold transition-all duration-300">
+        <a href="explore.html">View All Adventures <i class="fas fa-arrow-right ml-2"></i></a>
+      </button>
+    </div>
+  </div>
+</section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 fade-in">
+                    <img src="front.jpg" 
+     alt="Group of happy travelers celebrating at mountain summit with arms raised"
+     class="rounded-xl shadow-2xl floating object-cover w-full h-80 md:h-96" />
+                </div>
+                
+                <div class="lg:w-1/2 lg:pl-16 slide-right">
+                    <span class="text-blue-600 font-semibold">WHY CHOOSE US</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-3 mb-6">Your <span class="text-blue-600">Perfect</span> Adventure Awaits</h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex">
+                            <div class="mr-6 flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-blue-600">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Local Expertise</h3>
+                                <p class="text-gray-600">Our guides are locals who know the terrain, culture, and hidden gems you won't find in guidebooks.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="mr-6 flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-full bg-orange-100 text-orange-600">
+                                    <svg xmlns="img1.jpg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Best Value</h3>
+                                <p class="text-gray-600">We include more, charge less, and deliver exceptional value with no hidden fees.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="mr-6 flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-full bg-green-100 text-green-600">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">Safety First</h3>
+                                <p class="text-gray-600">Your well-being is our top priority with certified guides, first-aid trained staff, and emergency protocols.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 parallax" style="background-image: url('front (1).jpg');">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="container mx-auto px-6 relative">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-black/80 font-semibold">TRAVELER STORIES</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-orange-900 mt-3">What Our <span class="text-green-800">Adventurers</span> Say</h2>
+                <div class="w-20 h-1 bg-blue-400 mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-xl p-8 shadow-lg slide-left">
+                    <div class="flex items-center mb-6">
+                        <img src="mountain_madnes_14040521_152847730.jpg" 
+                             alt="Smiling woman in hiking gear standing at mountain viewpoint"
+                             class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Suraj Mane</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                            "The Rajgad trek was an unforgettable experience! The sunrise from the Balekilla was magical, and our guide made the history of the fort come alive. I felt safe and inspired throughout the journey."
+                        </p>
+                </div>
+
+                <!-- Testimonial 2 -->
+
+                <div class="bg-white/90 backdrop-blur-sm rounded-xl p-8 shadow-lg slide-right">
+                    <div class="flex items-center mb-6">
+                        <img src="the_vatsaru_14040521_145313992.jpg" 
+                             alt="Couple smiling wearing safari hats in jungle environment"
+                             class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Mahesh Kolpe</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Ratangad trek was a dream come true! The ancient caves and breathtaking valley views made every moment special. Watching the sunrise from the fort was an experience I'll never forget."
+                    </p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white/90 backdrop-blur-sm rounded-xl p-8 shadow-lg fade-in">
+                    <div class="flex items-center mb-6">
+                        <img src="sahy_sakhi_14040522_225216665.jpg" 
+                             alt="Outdoorsman with beard smiling at camera with forest background"
+                             class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-900">Sanskruti Bhosale</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Torna Fort trek was truly exhilarating! The climb was challenging but the views from the top made every step worth it. Sharing stories around the campfire with new friends was the highlight of my adventure."
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+   
+   <!---- <section class="py-20 gradient-bg">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-3xl mx-auto fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Ready for Your <span class="text-yellow-300">Next</span> Adventure?</h2>
+                <p class="text-xl text-white/90 mb-10">
+                    Join thousands of happy adventurers who've explored the world with us. Limited spots available for upcoming expeditions!
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-5">
+                    <button class="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-full font-bold 
+                                transition-all hover:shadow-lg shadow-lg animate__animated animate__pulse animate__infinite">
+                        <a href="explore.html">Book Your Trek Now</a>
+                    </button>
+                    <button class="bg-transparent border-2 border-white text-white hover:bg-white/20 px-8 py-4 rounded-full font-medium 
+                                transition-all">
+                        Contact Our Experts <i class="fas fa-phone-alt ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>-->
+
+    <!-- Newsletter -->
+     <!--
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden slide-left">
+                <div class="md:flex">
+                    <div class="md:w-1/2 bg-blue-600 p-8 flex items-center">
+                        <div class="text-white">
+                            <h3 class="text-3xl font-bold mb-4">Stay Adventurous</h3>
+                            <p class="text-blue-100 mb-6">
+                                Subscribe to get exclusive offers, travel tips, and adventure inspiration straight to your inbox.
+                            </p>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-white hover:text-blue-200 transition">
+                                    <i class="fab fa-facebook-f text-xl"></i>
+                                </a>
+                                <a href="explore.html" class="text-white hover:text-blue-200 transition">
+                                    <i class="fab fa-instagram text-xl"></i>
+                                </a>
+                                <a href="#" class="text-white hover:text-blue-200 transition">
+                                    <i class="fab fa-twitter text-xl"></i>
+                                </a>
+                                <a href="#" class="text-white hover:text-blue-200 transition">
+                                    <i class="fab fa-youtube text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-8">
+                        <form class="space-y-4">
+                            <div>
+                                <input type="text" placeholder="Your Name" 
+                                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <input type="email" placeholder="Email Address" 
+                                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <button type="submit" 
+                                    class="w-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-all">
+                                Subscribe Now
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>--> 
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-300 py-12 mt-16">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div>
+        <img src="logo.png" alt="Maharashtra treks" class="h-12 mb-6" ><h2 class="text-white text-xl font-bold mb-4">Maharashtra Treks</h2>
+        <p class="mb-6">Making adventure travel accessible, safe, and unforgettable since 2008. Join us in exploring the world's most beautiful places.</p>
+       <div>
+  <span class="inline-block mr-4">
+    <a href="tel:+919130325693" class="hover:text-white transition">
+      <i class="fas fa-phone-alt"></i> +91 9130325693
+    </a>
+  </span>
+  <span class="inline-block">
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=5409phoenix@gmail.com" target="_blank" class="hover:text-white transition">
+      <i class="fas fa-envelope"></i> 5409phoenix@gmail.com
+    </a>
+  </span>
+</div>
+
+      </div>
+      <div>
+        <h3 class="text-white text-lg font-bold mb-6">Quick Links</h3>
+        <ul class="space-y-3">
+          <li><a href="home.html" class="hover:text-white transition">Home</a></li>
+          <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+          <li><a href="explore.html" class="hover:text-white transition">Tours</a></li>
+          <li><a href="#" class="hover:text-white transition">Gallery</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white text-lg font-bold mb-6">Popular Treks in Maharashtra</h3>
+        <ul class="space-y-3">
+          <li><a href="rajgad.html" class="hover:text-white transition">Rajgad Fort Trek</a></li>
+          <li><a href="torna.html" class="hover:text-white transition">Torna Fort Trek</a></li>
+          <li><a href="sinhagad.html" class="hover:text-white transition">Sinhagad Fort Trek</a></li>
+          <li><a href="lohagad.html" class="hover:text-white transition">Lohagad Fort Trek</a></li>
+          <li><a href="visapur.html" class="hover:text-white transition">Visapur Fort Trek</a></li>
+          <li><a href="ratangad.html" class="hover:text-white transition">Ratangad Fort Trek</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white text-lg font-bold mb-6">Recent Posts</h3>
+        <div class="space-y-4">
+          <div>
+            <a href="#" class="font-semibold hover:text-white transition">Packing List for High Altitude Treks</a>
+            <p class="text-sm text-gray-500 mt-1">June 12, 2023</p>
+          </div>
+          <div>
+            <a href="#" class="font-semibold hover:text-white transition">Sustainable Travel: Our Commitment</a>
+            <p class="text-sm text-gray-500 mt-1">May 28, 2023</p>
+          </div>
+          <div>
+            <a href="#" class="font-semibold hover:text-white transition">Best Wildlife Viewing Spots in 2023</a>
+            <p class="text-sm text-gray-500 mt-1">April 15, 2023</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 mt-12 pt-8 text-sm text-center">
+      <p>&copy; 2025 Maharashtra Treks. All rights reserved. | 
+        <a href="#" class="hover:text-white transition">Privacy Policy</a> | 
+        <a href="#" class="hover:text-white transition">Terms of Service</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Scroll animations
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.fade-in, .slide-left, .slide-right');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        // Initialize animations on load
+        window.addEventListener('load', animateOnScroll);
+        
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        function animateCounters() {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target + '+';
+                }
+            });
+        }
+
+        // Start counter when scrolled to
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+    </script>
+</body>
+</html>
